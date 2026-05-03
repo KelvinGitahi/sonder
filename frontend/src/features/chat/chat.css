@@ -1,0 +1,59 @@
+/* 
+  Overrides for Stream Chat React styles to match the Sonder dark theme.
+  Stream uses a lot of variables starting with --str-chat
+*/
+
+.str-chat {
+  --str-chat-background: hsl(var(--background));
+  --str-chat-color-primary: hsl(var(--primary));
+  --str-chat-color-primary-dark: hsl(var(--primary) / 0.8);
+  --str-chat-surface: hsl(var(--card));
+  --str-chat-text: hsl(var(--foreground));
+  --str-chat-text-light: hsl(var(--muted-foreground));
+  --str-chat-border: hsl(var(--border));
+  --str-chat-border-radius: var(--radius);
+  
+  /* Channel List */
+  --str-chat-channel-list-bg: hsl(var(--background));
+  --str-chat-channel-list-border: hsl(var(--border));
+  --str-chat-channel-preview-hover-bg: hsl(var(--secondary) / 0.5);
+  --str-chat-channel-preview-active-bg: hsl(var(--secondary));
+  
+  /* Message Bubbles */
+  --str-chat-message-bg-mine: hsl(var(--primary));
+  --str-chat-message-text-mine: hsl(var(--primary-foreground));
+  --str-chat-message-bg-other: hsl(var(--secondary));
+  --str-chat-message-text-other: hsl(var(--secondary-foreground));
+  
+  /* Input */
+  --str-chat-input-bg: hsl(var(--background));
+  --str-chat-input-border: hsl(var(--border));
+  --str-chat-input-color: hsl(var(--foreground));
+}
+
+/* Base resets to match our UI */
+.str-chat-channel-list {
+  border-right: 1px solid hsl(var(--border)) !important;
+}
+
+.str-chat__header-livestream {
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  background-color: hsl(var(--background)) !important;
+}
+
+.str-chat__message-input {
+  border-top: 1px solid hsl(var(--border)) !important;
+  background-color: hsl(var(--background)) !important;
+  padding: 1rem !important;
+}
+
+.str-chat__input-flat {
+  border: 1px solid hsl(var(--input)) !important;
+  background-color: hsl(var(--background)) !important;
+  border-radius: var(--radius) !important;
+}
+
+.str-chat__input-flat:focus-within {
+  border-color: hsl(var(--ring)) !important;
+  box-shadow: 0 0 0 1px hsl(var(--ring)) !important;
+}

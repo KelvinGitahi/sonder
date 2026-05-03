@@ -55,6 +55,14 @@ class Settings(BaseSettings):
         default="",
         description="Resend API key for transactional email",
     )
+    STREAM_API_KEY: str = Field(
+        default="",
+        description="Stream Chat API key",
+    )
+    STREAM_API_SECRET: str = Field(
+        default="",
+        description="Stream Chat API secret",
+    )
 
     # --- Frontend ---
     FRONTEND_URL: str = Field(

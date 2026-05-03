@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import { RegisterForm, LoginForm, VerificationScreen, ProtectedRoute } from "@/features/auth";
 import { AssessmentLayout, BlockA, BlockB, BlockC, BlockD, BlockE } from "@/features/assessment";
 import { MatchesDashboard, MatchProfile } from "@/features/matches";
+import { ChatInterface } from "@/features/chat";
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
       <Route element={<ProtectedRoute requireAssessment requirePayment />}>
         <Route path="/matches" element={<MatchesDashboard />} />
         <Route path="/matches/:id" element={<MatchProfile />} />
+        <Route path="/chat" element={<div className="pt-8"><ChatInterface /></div>} />
       </Route>
     </Routes>
   );

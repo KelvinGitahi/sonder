@@ -58,10 +58,12 @@ def create_app() -> FastAPI:
     from app.api.auth import router as auth_router
     from app.api.assessment import router as assessment_router
     from app.api.matches import router as matches_router
+    from app.api.chat import router as chat_router
 
     application.include_router(auth_router)
     application.include_router(assessment_router)
     application.include_router(matches_router)
+    application.include_router(chat_router)
 
     return application
 
