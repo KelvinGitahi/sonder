@@ -20,7 +20,5 @@ celery_app.conf.update(
     task_track_started=True,
     task_acks_late=True,
     worker_prefetch_multiplier=1,
+    imports=["app.tasks.match_generation"],
 )
-
-# Auto-discover tasks from app.tasks package
-celery_app.autodiscover_tasks(["app.tasks"])
