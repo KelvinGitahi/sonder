@@ -3,6 +3,7 @@ import { RegisterForm, LoginForm, VerificationScreen, ProtectedRoute } from "@/f
 import { AssessmentLayout, BlockA, BlockB, BlockC, BlockD, BlockE } from "@/features/assessment";
 import { MatchesDashboard, MatchProfile } from "@/features/matches";
 import { ChatInterface } from "@/features/chat";
+import { PaymentScreen } from "@/features/payment";
 
 function App() {
   return (
@@ -29,6 +30,11 @@ function App() {
           <Route path="/onboarding/block-d" element={<BlockD />} />
           <Route path="/onboarding/block-e" element={<BlockE />} />
         </Route>
+      </Route>
+
+      {/* Protected routes — payment step */}
+      <Route element={<ProtectedRoute requireAssessment />}>
+        <Route path="/payment" element={<PaymentScreen />} />
       </Route>
 
       {/* Protected routes — payment required for match access */}
