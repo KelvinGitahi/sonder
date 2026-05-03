@@ -54,9 +54,10 @@ def create_app() -> FastAPI:
         }
 
     # Register API routers
-    # DECISION: Routers are registered here as they are built,
-    # following the build order in sonder_agent_prompt.md.
-    # Step 2 will add auth routes, Step 3 assessment routes, etc.
+    # Routers are registered as they are built, following the build order.
+    from app.api.auth import router as auth_router
+
+    application.include_router(auth_router)
 
     return application
 
