@@ -56,8 +56,10 @@ def create_app() -> FastAPI:
     # Register API routers
     # Routers are registered as they are built, following the build order.
     from app.api.auth import router as auth_router
+    from app.api.assessment import router as assessment_router
 
     application.include_router(auth_router)
+    application.include_router(assessment_router)
 
     return application
 

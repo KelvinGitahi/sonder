@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import { RegisterForm, LoginForm, VerificationScreen, ProtectedRoute } from "@/features/auth";
+import { AssessmentLayout, BlockA, BlockB, BlockC, BlockD, BlockE } from "@/features/assessment";
 
 function App() {
   return (
@@ -19,7 +20,13 @@ function App() {
 
       {/* Protected routes — assessment required */}
       <Route element={<ProtectedRoute />}>
-        {/* Onboarding routes will be added in Step 3 */}
+        <Route element={<AssessmentLayout />}>
+          <Route path="/onboarding/block-a" element={<BlockA />} />
+          <Route path="/onboarding/block-b" element={<BlockB />} />
+          <Route path="/onboarding/block-c" element={<BlockC />} />
+          <Route path="/onboarding/block-d" element={<BlockD />} />
+          <Route path="/onboarding/block-e" element={<BlockE />} />
+        </Route>
       </Route>
 
       {/* Protected routes — payment required for match access */}
