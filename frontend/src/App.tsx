@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import { RegisterForm, LoginForm, VerificationScreen, ProtectedRoute } from "@/features/auth";
 import { AssessmentLayout, BlockA, BlockB, BlockC, BlockD, BlockE } from "@/features/assessment";
+import { MatchesDashboard, MatchProfile } from "@/features/matches";
 
 function App() {
   return (
@@ -31,7 +32,8 @@ function App() {
 
       {/* Protected routes — payment required for match access */}
       <Route element={<ProtectedRoute requireAssessment requirePayment />}>
-        {/* Match routes will be added in Step 5 */}
+        <Route path="/matches" element={<MatchesDashboard />} />
+        <Route path="/matches/:id" element={<MatchProfile />} />
       </Route>
     </Routes>
   );
