@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Sonder Design System — Dark-first, premium aesthetic */
+
+    /* Background hierarchy */
+    --background: 240 10% 4%;
+    --foreground: 0 0% 95%;
+
+    /* Card and elevated surfaces */
+    --card: 240 8% 7%;
+    --card-foreground: 0 0% 95%;
+
+    /* Popover / dropdown */
+    --popover: 240 8% 7%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Primary — deep violet */
+    --primary: 263 70% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary — muted violet */
+    --secondary: 260 20% 18%;
+    --secondary-foreground: 0 0% 90%;
+
+    /* Muted — subtle text */
+    --muted: 240 6% 16%;
+    --muted-foreground: 240 5% 55%;
+
+    /* Accent — warm amber for highlights */
+    --accent: 36 95% 60%;
+    --accent-foreground: 240 10% 4%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border / input / ring */
+    --border: 240 6% 16%;
+    --input: 240 6% 16%;
+    --ring: 263 70% 50%;
+
+    /* Border radius */
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-display {
+    font-family: "Outfit", "Inter", system-ui, sans-serif;
+  }
+}
