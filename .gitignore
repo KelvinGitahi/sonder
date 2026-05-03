@@ -56,3 +56,7 @@ frontend/dev-dist/
 
 # Alembic
 backend/alembic/versions/__pycache__/
+
+docs/walkthrough.md
+
+package-lock.json
