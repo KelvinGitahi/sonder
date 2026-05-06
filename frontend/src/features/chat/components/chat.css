@@ -1,0 +1,153 @@
+/*
+ * chat.css
+ * Overrides for stream-chat-react dark theme to align with Sonder's
+ * design system (HSL CSS variables from shadcn/Tailwind config).
+ */
+
+/* ── Container transparency ───────────────────────────────────────────── */
+.str-chat,
+.str-chat__container,
+.str-chat-channel-list,
+.str-chat-channel {
+  background: transparent !important;
+}
+
+/* ── Channel list sidebar ─────────────────────────────────────────────── */
+.str-chat-channel-list {
+  border-right: none !important;
+  padding: 0.5rem;
+}
+
+.str-chat__channel-preview-messenger {
+  border-radius: 0.75rem;
+  margin-bottom: 0.25rem;
+  transition: background 0.15s ease;
+}
+
+.str-chat__channel-preview-messenger:hover,
+.str-chat__channel-preview-messenger--active {
+  background: hsl(var(--accent)) !important;
+}
+
+.str-chat__channel-preview-messenger--name {
+  color: hsl(var(--foreground)) !important;
+  font-weight: 500;
+}
+
+.str-chat__channel-preview-messenger--last-message {
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 0.8rem;
+}
+
+/* ── Channel header ───────────────────────────────────────────────────── */
+.str-chat__header-livestream,
+.str-chat__channel-header {
+  background: transparent !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  padding: 0.75rem 1rem;
+}
+
+.str-chat__channel-header-title {
+  color: hsl(var(--foreground)) !important;
+  font-weight: 600;
+}
+
+/* ── Message list ─────────────────────────────────────────────────────── */
+.str-chat__list {
+  background: transparent !important;
+  padding: 1rem;
+}
+
+.str-chat__message-simple__content {
+  background: hsl(var(--accent)) !important;
+  border-radius: 1rem !important;
+  color: hsl(var(--foreground)) !important;
+  border: 1px solid hsl(var(--border));
+}
+
+.str-chat__message--me .str-chat__message-simple__content {
+  background: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+  border-color: transparent;
+}
+
+.str-chat__message-simple-name {
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 0.75rem;
+}
+
+.str-chat__message-simple-timestamp {
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 0.7rem;
+}
+
+/* ── Message input ────────────────────────────────────────────────────── */
+.str-chat__input-flat,
+.str-chat__message-input {
+  background: hsl(var(--background)) !important;
+  border-top: 1px solid hsl(var(--border)) !important;
+  padding: 0.75rem 1rem;
+}
+
+.str-chat__textarea textarea,
+.str-chat__message-input textarea {
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 0.75rem !important;
+  resize: none;
+}
+
+.str-chat__textarea textarea:focus,
+.str-chat__message-input textarea:focus {
+  outline: none !important;
+  border-color: hsl(var(--ring)) !important;
+}
+
+.str-chat__textarea textarea::placeholder {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* ── Send button ──────────────────────────────────────────────────────── */
+.str-chat__send-button,
+.str-chat__message-input button[type="submit"] {
+  color: hsl(var(--primary)) !important;
+  transition: opacity 0.15s ease;
+}
+
+.str-chat__send-button:hover,
+.str-chat__message-input button[type="submit"]:hover {
+  opacity: 0.8;
+}
+
+/* ── Thread panel ─────────────────────────────────────────────────────── */
+.str-chat__thread {
+  background: hsl(var(--card)) !important;
+  border-left: 1px solid hsl(var(--border)) !important;
+}
+
+/* ── Emoji / attachment buttons ───────────────────────────────────────── */
+.str-chat__input-flat-emojiselect svg,
+.str-chat__fileupload-wrapper svg {
+  fill: hsl(var(--muted-foreground));
+  transition: fill 0.15s ease;
+}
+
+.str-chat__input-flat-emojiselect:hover svg,
+.str-chat__fileupload-wrapper:hover svg {
+  fill: hsl(var(--foreground));
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────── */
+.str-chat__list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.str-chat__list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.str-chat__list::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 2px;
+}
