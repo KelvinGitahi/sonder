@@ -12,7 +12,7 @@ import { api } from "@/lib/api-client";
 import { authApi } from "../api";
 import type { UserInfo } from "../types";
 
-const USER_QUERY_KEY = ["auth", "user"] as const;
+export const USER_QUERY_KEY = ["auth", "user"] as const;
 
 export function useAuth() {
   const queryClient = useQueryClient();
