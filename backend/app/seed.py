@@ -115,7 +115,7 @@ async def seed():
                     select(User).where(User.email == u["email"])
                 )).scalar_one_or_none()
                 if existing:
-                    print(f"  skip (exists): {u[\"email\"]}")
+                    print("  skip (exists): " + u["email"])
                     continue
 
                 user = User(
@@ -183,12 +183,12 @@ async def seed():
                         rank_position=rank,
                     ))
 
-                print(f"  created: {u[\"email\"]}")
+                print("  created: " + u["email"])
 
     print("\nSeed complete.")
     print("Credentials (all passwords: Test1234!):")
     for u in SEED_USERS:
-        print(f"  {u[\"email\"]}")
+        print("  " + u["email"])
 
 
 if __name__ == "__main__":
