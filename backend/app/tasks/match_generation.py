@@ -8,7 +8,7 @@ import asyncio
 from sqlalchemy import select
 from celery import shared_task
 
-from app.core.database import async_session_maker
+from app.core.database import async_session_factory as async_session_maker
 from app.models.profile import UserProfile
 from app.models.match import Match
 from app.matching.engine import generate_composite_match
