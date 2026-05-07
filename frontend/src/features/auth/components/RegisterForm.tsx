@@ -50,39 +50,40 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="w-full max-w-md space-y-8">
+    <div className="flex min-h-screen items-center justify-center bg-background px-6 selection:bg-primary/30">
+      <div className="w-full max-w-md space-y-12 animate-in fade-in slide-in-from-bottom-8 duration-1000">
         {/* Header */}
-        <div className="text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground font-display">
-            Join Sonder
+        <div className="text-center space-y-4">
+          <Link to="/" className="text-2xl font-display font-black tracking-tighter">SONDER</Link>
+          <h1 className="text-4xl font-display font-black tracking-tight text-foreground">
+            Join the Pool.
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Depth over volume. Your journey to genuine connection starts here.
+          <p className="text-muted-foreground">
+            Your journey to profound connection starts here.
           </p>
         </div>
 
         {/* Form Card */}
-        <div className="rounded-xl border border-border bg-card p-8 shadow-lg shadow-primary/5">
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        <div className="glass-card rounded-[2.5rem] p-10 shadow-2xl">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             {/* Display Name */}
             <div className="space-y-2">
               <label
                 htmlFor="register-name"
-                className="text-sm font-medium text-foreground"
+                className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1"
               >
-                Your name
+                Public Handle
               </label>
               <input
                 id="register-name"
                 type="text"
                 autoComplete="name"
-                placeholder="How you'd like to be known"
-                className="flex h-11 w-full rounded-lg border border-input bg-background px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background transition-colors"
+                placeholder="How you'll be known"
+                className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:opacity-30"
                 {...register("display_name")}
               />
               {errors.display_name && (
-                <p className="text-xs text-destructive">
+                <p className="text-[10px] font-bold text-destructive px-1">
                   {errors.display_name.message}
                 </p>
               )}
@@ -92,20 +93,20 @@ export function RegisterForm() {
             <div className="space-y-2">
               <label
                 htmlFor="register-email"
-                className="text-sm font-medium text-foreground"
+                className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1"
               >
-                Email
+                Identity (Email)
               </label>
               <input
                 id="register-email"
                 type="email"
                 autoComplete="email"
-                placeholder="you@example.com"
-                className="flex h-11 w-full rounded-lg border border-input bg-background px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background transition-colors"
+                placeholder="you@sonder.app"
+                className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:opacity-30"
                 {...register("email")}
               />
               {errors.email && (
-                <p className="text-xs text-destructive">
+                <p className="text-[10px] font-bold text-destructive px-1">
                   {errors.email.message}
                 </p>
               )}
@@ -115,20 +116,20 @@ export function RegisterForm() {
             <div className="space-y-2">
               <label
                 htmlFor="register-password"
-                className="text-sm font-medium text-foreground"
+                className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1"
               >
-                Password
+                Credential
               </label>
               <input
                 id="register-password"
                 type="password"
                 autoComplete="new-password"
                 placeholder="At least 8 characters"
-                className="flex h-11 w-full rounded-lg border border-input bg-background px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background transition-colors"
+                className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:opacity-30"
                 {...register("password")}
               />
               {errors.password && (
-                <p className="text-xs text-destructive">
+                <p className="text-[10px] font-bold text-destructive px-1">
                   {errors.password.message}
                 </p>
               )}
@@ -138,20 +139,20 @@ export function RegisterForm() {
             <div className="space-y-2">
               <label
                 htmlFor="register-confirm-password"
-                className="text-sm font-medium text-foreground"
+                className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1"
               >
-                Confirm password
+                Verify Credential
               </label>
               <input
                 id="register-confirm-password"
                 type="password"
                 autoComplete="new-password"
-                placeholder="Repeat your password"
-                className="flex h-11 w-full rounded-lg border border-input bg-background px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background transition-colors"
+                placeholder="Repeat your credential"
+                className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:opacity-30"
                 {...register("confirm_password")}
               />
               {errors.confirm_password && (
-                <p className="text-xs text-destructive">
+                <p className="text-[10px] font-bold text-destructive px-1">
                   {errors.confirm_password.message}
                 </p>
               )}
@@ -159,9 +160,9 @@ export function RegisterForm() {
 
             {/* Error from API */}
             {registerUser.isError && (
-              <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+              <div className="rounded-2xl border border-destructive/20 bg-destructive/10 p-4 text-xs font-medium text-destructive">
                 {(registerUser.error as Error)?.message ||
-                  "Registration failed. Please try again."}
+                  "Registration failed. Try again."}
               </div>
             )}
 
@@ -170,59 +171,29 @@ export function RegisterForm() {
               id="register-submit"
               type="submit"
               disabled={isSubmitting || registerUser.isPending}
-              className="flex h-11 w-full items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-premium w-full py-5 text-sm uppercase tracking-[0.2em] font-black mt-4"
             >
-              {registerUser.isPending ? (
-                <span className="flex items-center gap-2">
-                  <svg
-                    className="h-4 w-4 animate-spin"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                    />
-                  </svg>
-                  Creating account…
-                </span>
-              ) : (
-                "Create Account"
-              )}
+              {registerUser.isPending ? "Manifesting Identity..." : "Initialize Profile"}
             </button>
           </form>
 
-          {/* Privacy note (SET-6) */}
-          <p className="mt-4 text-center text-xs text-muted-foreground">
-            By creating an account, you agree to our{" "}
-            <a href="/privacy" className="text-primary hover:underline">
-              Privacy Policy
-            </a>{" "}
-            and{" "}
-            <a href="/terms" className="text-primary hover:underline">
-              Terms of Service
-            </a>
-            .
+          {/* Privacy note */}
+          <p className="mt-8 text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground opacity-50">
+            By joining, you accept our{" "}
+            <Link to="/privacy" className="text-primary hover:underline">Privacy</Link>
+            {" & "}
+            <Link to="/terms" className="text-primary hover:underline">Terms</Link>
           </p>
         </div>
 
         {/* Login link */}
-        <p className="text-center text-sm text-muted-foreground">
-          Already have an account?{" "}
+        <p className="text-center text-xs font-black uppercase tracking-widest text-muted-foreground">
+          Existing soul?{" "}
           <Link
             to="/login"
-            className="font-medium text-primary hover:underline"
+            className="text-primary hover:underline"
           >
-            Sign in
+            Authorize
           </Link>
         </p>
       </div>

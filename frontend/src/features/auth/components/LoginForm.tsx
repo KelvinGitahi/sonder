@@ -33,39 +33,40 @@ export function LoginForm() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="w-full max-w-md space-y-8">
+    <div className="flex min-h-screen items-center justify-center bg-background px-6 selection:bg-primary/30">
+      <div className="w-full max-w-md space-y-12 animate-in fade-in slide-in-from-bottom-8 duration-1000">
         {/* Header */}
-        <div className="text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground font-display">
-            Welcome back
+        <div className="text-center space-y-4">
+          <Link to="/" className="text-2xl font-display font-black tracking-tighter">SONDER</Link>
+          <h1 className="text-4xl font-display font-black tracking-tight text-foreground">
+            Reconnect.
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Sign in to continue your journey.
+          <p className="text-muted-foreground">
+            Continue your search for depth.
           </p>
         </div>
 
         {/* Form Card */}
-        <div className="rounded-xl border border-border bg-card p-8 shadow-lg shadow-primary/5">
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        <div className="glass-card rounded-[2.5rem] p-10 shadow-2xl">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             {/* Email */}
             <div className="space-y-2">
               <label
                 htmlFor="login-email"
-                className="text-sm font-medium text-foreground"
+                className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1"
               >
-                Email
+                Identity (Email)
               </label>
               <input
                 id="login-email"
                 type="email"
                 autoComplete="email"
-                placeholder="you@example.com"
-                className="flex h-11 w-full rounded-lg border border-input bg-background px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background transition-colors"
+                placeholder="you@sonder.app"
+                className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:opacity-30"
                 {...register("email")}
               />
               {errors.email && (
-                <p className="text-xs text-destructive">
+                <p className="text-[10px] font-bold text-destructive px-1">
                   {errors.email.message}
                 </p>
               )}
@@ -73,30 +74,30 @@ export function LoginForm() {
 
             {/* Password */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between px-1">
                 <label
                   htmlFor="login-password"
-                  className="text-sm font-medium text-foreground"
+                  className="text-[10px] font-black uppercase tracking-widest text-muted-foreground"
                 >
-                  Password
+                  Credential
                 </label>
                 <Link
                   to="/forgot-password"
-                  className="text-xs text-primary hover:underline"
+                  className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline"
                 >
-                  Forgot password?
+                  Reset
                 </Link>
               </div>
               <input
                 id="login-password"
                 type="password"
                 autoComplete="current-password"
-                placeholder="Your password"
-                className="flex h-11 w-full rounded-lg border border-input bg-background px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background transition-colors"
+                placeholder="••••••••"
+                className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:opacity-30"
                 {...register("password")}
               />
               {errors.password && (
-                <p className="text-xs text-destructive">
+                <p className="text-[10px] font-bold text-destructive px-1">
                   {errors.password.message}
                 </p>
               )}
@@ -104,9 +105,9 @@ export function LoginForm() {
 
             {/* Error from API */}
             {login.isError && (
-              <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+              <div className="rounded-2xl border border-destructive/20 bg-destructive/10 p-4 text-xs font-medium text-destructive">
                 {(login.error as Error)?.message ||
-                  "Invalid email or password."}
+                  "Identity mismatch. Verify credentials."}
               </div>
             )}
 
@@ -115,46 +116,21 @@ export function LoginForm() {
               id="login-submit"
               type="submit"
               disabled={isSubmitting || login.isPending}
-              className="flex h-11 w-full items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-premium w-full py-5 text-sm uppercase tracking-[0.2em] font-black mt-4"
             >
-              {login.isPending ? (
-                <span className="flex items-center gap-2">
-                  <svg
-                    className="h-4 w-4 animate-spin"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                    />
-                  </svg>
-                  Signing in…
-                </span>
-              ) : (
-                "Sign In"
-              )}
+              {login.isPending ? "Syncing..." : "Authorize Access"}
             </button>
           </form>
         </div>
 
         {/* Register link */}
-        <p className="text-center text-sm text-muted-foreground">
-          Don't have an account?{" "}
+        <p className="text-center text-xs font-black uppercase tracking-widest text-muted-foreground">
+          New soul?{" "}
           <Link
             to="/register"
-            className="font-medium text-primary hover:underline"
+            className="text-primary hover:underline"
           >
-            Create one
+            Join the pool
           </Link>
         </p>
       </div>

@@ -1,50 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:italic,wght@400;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Sonder Design System — Dark-first, premium aesthetic */
+    /* Sonder Design System — Premium Dark Aesthetic */
+    
+    --background: 240 10% 3%;
+    --foreground: 0 0% 98%;
 
-    /* Background hierarchy */
-    --background: 240 10% 4%;
-    --foreground: 0 0% 95%;
+    --card: 240 8% 6%;
+    --card-foreground: 0 0% 98%;
 
-    /* Card and elevated surfaces */
-    --card: 240 8% 7%;
-    --card-foreground: 0 0% 95%;
+    --popover: 240 8% 6%;
+    --popover-foreground: 0 0% 98%;
 
-    /* Popover / dropdown */
-    --popover: 240 8% 7%;
-    --popover-foreground: 0 0% 95%;
-
-    /* Primary — deep violet */
-    --primary: 263 70% 50%;
+    /* Primary — Deep Electric Violet */
+    --primary: 263 80% 60%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary — muted violet */
-    --secondary: 260 20% 18%;
+    /* Secondary — Rich Obsidian */
+    --secondary: 240 6% 12%;
     --secondary-foreground: 0 0% 90%;
 
-    /* Muted — subtle text */
-    --muted: 240 6% 16%;
-    --muted-foreground: 240 5% 55%;
+    /* Muted — Subtle Depth */
+    --muted: 240 6% 10%;
+    --muted-foreground: 240 5% 60%;
 
-    /* Accent — warm amber for highlights */
-    --accent: 36 95% 60%;
-    --accent-foreground: 240 10% 4%;
+    /* Accent — Gold/Amber for warmth and exclusivity */
+    --accent: 45 100% 60%;
+    --accent-foreground: 240 10% 3%;
 
-    /* Destructive */
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Border / input / ring */
-    --border: 240 6% 16%;
-    --input: 240 6% 16%;
-    --ring: 263 70% 50%;
+    --border: 240 6% 14%;
+    --input: 240 6% 14%;
+    --ring: 263 80% 60%;
 
-    /* Border radius */
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
 }
 
@@ -55,10 +51,65 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
   .font-display {
-    font-family: "Outfit", "Inter", system-ui, sans-serif;
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
   }
+
+  .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-background/60 backdrop-blur-xl border border-white/5;
+  }
+  
+  .glass-card {
+    @apply bg-card/40 backdrop-blur-md border border-white/10 shadow-2xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-white via-white to-white/50;
+  }
+
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary via-primary/80 to-accent;
+  }
+
+  .btn-premium {
+    @apply relative overflow-hidden rounded-full px-8 py-4 font-bold transition-all duration-300
+           bg-primary text-primary-foreground hover:shadow-[0_0_30px_rgba(139,92,246,0.5)]
+           hover:scale-[1.02] active:scale-95;
+  }
+
+  .btn-glass {
+    @apply rounded-full px-8 py-4 font-bold transition-all duration-300
+           bg-white/5 backdrop-blur-md border border-white/10 hover:bg-white/10;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }

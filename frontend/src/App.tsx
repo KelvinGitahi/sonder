@@ -9,21 +9,20 @@ import { AdminDashboard } from "@/features/admin";
 import { ProfileEdit } from "@/features/profile";
 import { AppShell } from "@/components/AppShell";
 
+import { LandingPage } from "@/features/marketing/LandingPage";
+import { PrivacyPolicy, TermsOfService } from "@/features/marketing/LegalPages";
+import { SettingsPage } from "@/features/settings/SettingsPage";
+
 function App() {
   return (
     <Routes>
       {/* Public */}
-      <Route path="/" element={
-        <div className="flex min-h-screen items-center justify-center bg-background">
-          <div className="text-center">
-            <h1 className="text-4xl font-bold tracking-tight text-foreground font-display">Sonder</h1>
-            <p className="mt-3 text-lg text-muted-foreground">Depth over volume.</p>
-          </div>
-        </div>
-      } />
+      <Route path="/" element={<LandingPage />} />
       <Route path="/register" element={<RegisterForm />} />
       <Route path="/login" element={<LoginForm />} />
       <Route path="/verify-email" element={<VerificationScreen />} />
+      <Route path="/privacy" element={<PrivacyPolicy />} />
+      <Route path="/terms" element={<TermsOfService />} />
 
       {/* Onboarding (no shell — full focus) */}
       <Route element={<ProtectedRoute />}>
@@ -48,6 +47,7 @@ function App() {
           <Route path="/matches/:id" element={<MatchProfile />} />
           <Route path="/chat" element={<ChatInterface />} />
           <Route path="/profile/edit" element={<ProfileEdit />} />
+          <Route path="/settings" element={<SettingsPage />} />
         </Route>
       </Route>
 

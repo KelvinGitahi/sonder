@@ -64,94 +64,114 @@ export function ProfileEdit() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-10 animate-in fade-in duration-500">
-      <div>
-        <h1 className="text-3xl font-display font-bold">Edit Profile</h1>
-        <p className="text-muted-foreground mt-1">
-          Update how you appear to your matches.
+    <div className="max-w-3xl mx-auto space-y-12 py-12 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+      <div className="space-y-2">
+        <h1 className="text-5xl font-display font-black tracking-tight">Edit Profile</h1>
+        <p className="text-xl text-muted-foreground">
+          Refine your signal to the collective.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-8">
-        {/* Display name */}
-        <div className="space-y-2">
-          <label className="text-sm font-medium">Display Name</label>
-          <input
-            type="text"
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
-            placeholder="How you'll appear to matches"
-          />
+      <form onSubmit={handleSubmit} className="space-y-10">
+        {/* Identity Card */}
+        <div className="glass-card rounded-[2.5rem] p-10 space-y-8">
+          <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.4em] border-b border-white/5 pb-6">Core Identity</h3>
+          
+          <div className="space-y-2">
+            <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Display Name</label>
+            <input
+              type="text"
+              value={displayName}
+              onChange={(e) => setDisplayName(e.target.value)}
+              className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+              placeholder="Your public handle"
+            />
+          </div>
         </div>
 
-        {/* Bio prompts */}
-        <div className="space-y-5">
-          <div>
-            <h2 className="text-base font-semibold">Your Story</h2>
-            <p className="text-sm text-muted-foreground mt-0.5">
-              These open-ended answers help matches get to know you.
+        {/* Narrative Sections */}
+        <div className="glass-card rounded-[3rem] p-10 md:p-12 space-y-12">
+          <div className="space-y-2">
+            <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.4em] border-b border-white/5 pb-6">The Qualitative Narrative</h3>
+            <p className="text-sm text-muted-foreground italic leading-relaxed">
+              These open-ended reflections are what your matches read after the reveal. 
+              Be intentional. Be profound.
             </p>
           </div>
-          {Object.entries(BIO_PROMPTS).map(([key, prompt]) => (
-            <div key={key} className="space-y-1.5">
-              <label className="text-sm font-medium text-muted-foreground">{prompt}</label>
-              <textarea
-                rows={3}
-                value={bioResponses[key] ?? ""}
-                onChange={(e) =>
-                  setBioResponses((prev) => ({ ...prev, [key]: e.target.value }))
-                }
-                className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary/50"
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Locked notice */}
-        <div className="rounded-xl border border-border bg-secondary/40 p-4 space-y-1">
-          <p className="text-sm font-medium">Psychometric scores are locked</p>
-          <p className="text-xs text-muted-foreground">
-            Your OCEAN traits, attachment scores, and core values cannot be edited after
-            submission. This preserves the integrity of your compatibility scores.
-          </p>
-        </div>
-
-        {/* Pause toggle */}
-        <div className="flex items-center justify-between rounded-xl border border-border p-4">
-          <div>
-            <p className="text-sm font-medium">Pause profile</p>
-            <p className="text-xs text-muted-foreground">You won't appear in anyone's match pool while paused.</p>
+          
+          <div className="space-y-12">
+            {Object.entries(BIO_PROMPTS).map(([key, prompt]) => (
+              <div key={key} className="space-y-4">
+                <label className="text-sm font-bold text-foreground block">{prompt}</label>
+                <textarea
+                  rows={4}
+                  value={bioResponses[key] ?? ""}
+                  onChange={(e) =>
+                    setBioResponses((prev) => ({ ...prev, [key]: e.target.value }))
+                  }
+                  className="w-full rounded-3xl border border-white/10 bg-white/3 px-6 py-6 text-lg font-serif italic focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
+                  placeholder="Reflect here..."
+                />
+              </div>
+            ))}
           </div>
-          <button
-            type="button"
-            onClick={() => setIsPaused((v) => !v)}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-              isPaused ? "bg-primary" : "bg-border"
-            }`}
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
-                isPaused ? "translate-x-6" : "translate-x-1"
-              }`}
-            />
-          </button>
         </div>
 
-        <div className="flex gap-3 pt-2">
+        {/* Status & Integrity */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="glass-card rounded-[2.5rem] p-8 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="space-y-1">
+                <p className="text-sm font-bold">Privacy Mode</p>
+                <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Pause Visibility</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsPaused((v) => !v)}
+                className={`relative inline-flex h-7 w-12 items-center rounded-full transition-all duration-300 ${
+                  isPaused ? "bg-primary shadow-[0_0_15px_rgba(139,92,246,0.5)]" : "bg-white/10"
+                }`}
+              >
+                <span
+                  className={`inline-block h-5 w-5 transform rounded-full bg-white transition-transform duration-300 ${
+                    isPaused ? "translate-x-6" : "translate-x-1"
+                  }`}
+                />
+              </button>
+            </div>
+          </div>
+
+          <div className="glass-card rounded-[2.5rem] p-8 bg-accent/5 border-accent/20">
+            <div className="flex gap-4">
+              <div className="w-10 h-10 rounded-2xl bg-accent/20 flex items-center justify-center text-accent shrink-0">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-accent">Scores Locked</p>
+                <p className="text-[10px] text-accent/60 leading-tight uppercase tracking-widest">
+                  Psychometric traits are immutable after verification.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex gap-6 pt-6">
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="flex-1 rounded-lg border border-border px-4 py-2.5 text-sm font-medium hover:bg-secondary transition-colors"
+            className="flex-1 btn-glass"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={mutation.isPending}
-            className="flex-1 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-60"
+            className="flex-1 btn-premium"
           >
-            {mutation.isPending ? "Saving…" : "Save changes"}
+            {mutation.isPending ? "Syncing..." : "Sync Profile"}
           </button>
         </div>
       </form>

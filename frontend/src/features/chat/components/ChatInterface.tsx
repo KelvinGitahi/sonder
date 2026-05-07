@@ -79,9 +79,9 @@ export function ChatInterface() {
   const sort = { last_message_at: -1 };
 
   return (
-    <div className="h-[calc(100vh-8rem)] w-full max-w-6xl mx-auto bg-card border border-border rounded-2xl overflow-hidden shadow-2xl flex animate-in fade-in zoom-in-95 duration-500">
+    <div className="h-[calc(100vh-12rem)] w-full glass-card rounded-[2.5rem] overflow-hidden flex animate-in fade-in slide-in-from-bottom-8 duration-1000">
       <Chat client={chatClient} theme="str-chat__theme-dark">
-        <div className="w-1/3 border-r border-border hidden md:block">
+        <div className="w-1/3 border-r border-white/5 hidden md:block">
           <ChannelList 
             filters={filters} 
             sort={sort as any} 

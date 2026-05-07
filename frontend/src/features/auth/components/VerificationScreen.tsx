@@ -36,125 +36,89 @@ export function VerificationScreen() {
   }, [token, navigate]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="w-full max-w-md text-center space-y-6">
-        {/* Icon */}
-        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
-          {status === "success" ? (
-            <svg
-              className="h-10 w-10 text-primary"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
-          ) : status === "error" ? (
-            <svg
-              className="h-10 w-10 text-destructive"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          ) : (
-            <svg
-              className="h-10 w-10 text-primary"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-              />
-            </svg>
-          )}
+    <div className="flex min-h-screen items-center justify-center bg-background px-6 selection:bg-primary/30">
+      <div className="w-full max-w-md text-center space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+        {/* Header */}
+        <div className="space-y-4">
+          <Link to="/" className="text-2xl font-display font-black tracking-tighter">SONDER</Link>
+          <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-[2rem] glass-card shadow-2xl relative overflow-hidden">
+            <div className="absolute inset-0 bg-primary/10 animate-pulse" />
+            {status === "success" ? (
+              <svg className="h-10 w-10 text-primary relative z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            ) : status === "error" ? (
+              <svg className="h-10 w-10 text-destructive relative z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="h-10 w-10 text-primary relative z-10 animate-float" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            )}
+          </div>
         </div>
 
         {/* Status-dependent content */}
-        {status === "waiting" && (
-          <>
-            <h1 className="text-2xl font-bold text-foreground font-display">
-              Check your email
-            </h1>
-            <p className="text-muted-foreground leading-relaxed">
-              We've sent a verification link to your email address.
-              Click the link to verify your account and begin the assessment.
-            </p>
-            <p className="text-xs text-muted-foreground/60">
-              Didn't receive it? Check your spam folder or contact support.
-            </p>
-          </>
-        )}
+        <div className="space-y-6">
+          {status === "waiting" && (
+            <>
+              <h1 className="text-4xl font-display font-black tracking-tight text-foreground">
+                Verify Identity.
+              </h1>
+              <p className="text-muted-foreground leading-relaxed">
+                We've dispatched a verification signal to your email address. 
+                Confirm your digital presence to begin the assessment.
+              </p>
+              <div className="pt-4">
+                <button onClick={() => window.location.reload()} className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline">
+                  Resend Signal
+                </button>
+              </div>
+            </>
+          )}
 
-        {status === "verifying" && (
-          <>
-            <h1 className="text-2xl font-bold text-foreground font-display">
-              Verifying your email…
-            </h1>
-            <div className="flex justify-center">
-              <svg
-                className="h-6 w-6 animate-spin text-primary"
-                viewBox="0 0 24 24"
-                fill="none"
+          {status === "verifying" && (
+            <>
+              <h1 className="text-4xl font-display font-black tracking-tight text-foreground">
+                Decrypting Signal...
+              </h1>
+              <div className="flex justify-center pt-4">
+                <div className="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
+              </div>
+            </>
+          )}
+
+          {status === "success" && (
+            <>
+              <h1 className="text-4xl font-display font-black tracking-tight text-foreground">
+                Identity Verified.
+              </h1>
+              <p className="text-muted-foreground">
+                Syncing with central registry...
+              </p>
+            </>
+          )}
+
+          {status === "error" && (
+            <>
+              <h1 className="text-4xl font-display font-black tracking-tight text-foreground">
+                Signal Corrupted.
+              </h1>
+              <p className="text-destructive font-medium text-sm">{errorMessage}</p>
+              <button
+                onClick={() => navigate("/login")}
+                className="btn-premium w-full mt-4"
               >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                />
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                />
-              </svg>
-            </div>
-          </>
-        )}
+                Return to Login
+              </button>
+            </>
+          )}
+        </div>
 
-        {status === "success" && (
-          <>
-            <h1 className="text-2xl font-bold text-foreground font-display">
-              Email verified!
-            </h1>
-            <p className="text-muted-foreground">
-              Redirecting you to sign in…
-            </p>
-          </>
-        )}
-
-        {status === "error" && (
-          <>
-            <h1 className="text-2xl font-bold text-foreground font-display">
-              Verification failed
-            </h1>
-            <p className="text-destructive text-sm">{errorMessage}</p>
-            <button
-              onClick={() => navigate("/login")}
-              className="mt-4 rounded-lg bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90"
-            >
-              Go to Sign In
-            </button>
-          </>
-        )}
+        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground opacity-30">
+          Encrypted Verification Protocol v2.4
+        </p>
       </div>
     </div>
   );
