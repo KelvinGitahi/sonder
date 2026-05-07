@@ -1,12 +1,5 @@
 """
 User and UserSession ORM models.
-
-Covers PRD requirements:
-- AUTH-1: Email + password registration
-- AUTH-3: JWT auth with refresh token rotation (UserSession stores tokens)
-- AUTH-5: Session persistence across devices
-- AUTH-6: Account deletion
-- SET-3: Pause account
 """
 
 import uuid
@@ -30,23 +23,18 @@ class User(Base):
     )
     hashed_password: Mapped[str] = mapped_column(String(128), nullable=False)
 
-    # Email verification (AUTH-2)
     is_email_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     email_verification_token: Mapped[str | None] = mapped_column(
         String(256), nullable=True
     )
 
-    # Account state
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     is_paused: Mapped[bool] = mapped_column(Boolean, default=False)
+    is_admin: Mapped[bool] = mapped_column(Boolean, default=False)
 
-    # Payment status (PAY-2: matches unlock after payment)
     has_paid: Mapped[bool] = mapped_column(Boolean, default=False)
-
-    # Assessment completion flag
     has_completed_assessment: Mapped[bool] = mapped_column(Boolean, default=False)
 
-    # Password reset
     password_reset_token: Mapped[str | None] = mapped_column(
         String(256), nullable=True
     )
@@ -54,7 +42,6 @@ class User(Base):
         DateTime(timezone=True), nullable=True
     )
 
-    # Timestamps
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
@@ -62,7 +49,6 @@ class User(Base):
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
 
-    # Relationships
     sessions: Mapped[list["UserSession"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
@@ -88,11 +74,6 @@ class User(Base):
 
 
 class UserSession(Base):
-    """
-    Stores refresh tokens for JWT rotation.
-    Each row represents one active session (device/browser).
-    On refresh, the old token is invalidated and a new row is created.
-    """
     __tablename__ = "user_sessions"
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -115,7 +96,6 @@ class UserSession(Base):
         DateTime(timezone=True), nullable=False
     )
 
-    # Relationships
     user: Mapped["User"] = relationship(back_populates="sessions")
 
     def __repr__(self) -> str:

@@ -37,13 +37,16 @@ class MatchDetailResponse(BaseModel):
     rationale: str
     status: str
     created_at: datetime
-    
-    # Detailed profile data for MatchProfile view
     target_values_top5: List[str]
     target_bio_responses: Dict[str, str]
-    
-    # Reveal metadata
     has_been_revealed: bool = False
+
+
+class PreviewProfile(BaseModel):
+    id: str
+    display_name: str | None = None
+    city: str | None = None
+    country: str | None = None
 
 
 class RevealRequest(BaseModel):
