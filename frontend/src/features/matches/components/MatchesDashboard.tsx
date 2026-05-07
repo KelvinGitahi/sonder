@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { useMatches } from "../hooks/useMatches";
+import { usePreviews } from "../hooks/usePreviews";
 
 export function MatchesDashboard() {
   const { data: matches, isLoading } = useMatches();
+  const { data: previews } = usePreviews();
 
   if (isLoading) {
     return (
@@ -17,17 +19,63 @@ export function MatchesDashboard() {
 
   if (!matches || matches.length === 0) {
     return (
-      <div className="flex min-h-[50vh] flex-col items-center justify-center text-center space-y-4">
-        <div className="h-16 w-16 rounded-full bg-secondary flex items-center justify-center">
-          <svg className="h-8 w-8 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-          </svg>
+      <div className="space-y-10 animate-in fade-in duration-500">
+        <div className="text-center space-y-3 py-8">
+          <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+            <svg className="h-7 w-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
+                d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+          </div>
+          <h2 className="text-2xl font-display font-bold">Your matches are being prepared</h2>
+          <p className="text-muted-foreground max-w-md mx-auto">
+            We're running deep compatibility analysis across our database. This is deliberate —
+            quality over volume. You'll be notified when your shortlist is ready.
+          </p>
+          <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground pt-2">
+            <span className="inline-block h-2 w-2 rounded-full bg-accent animate-pulse" />
+            Estimated: within 24 hours
+          </div>
         </div>
-        <h2 className="text-2xl font-display font-bold">No matches yet</h2>
-        <p className="text-muted-foreground max-w-sm">
-          We're analyzing our database to find your most compatible connections. 
-          This process focuses on depth and takes time. We'll notify you when your shortlist is ready.
-        </p>
+
+        {previews && previews.length > 0 && (
+          <div className="space-y-4">
+            <p className="text-sm font-medium text-muted-foreground text-center uppercase tracking-wider">
+              A glimpse of who's in your pool
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {previews.map((p) => (
+                <div
+                  key={p.id}
+                  className="bg-card border border-border rounded-2xl overflow-hidden opacity-80"
+                >
+                  <div className="h-32 bg-secondary flex items-center justify-center relative">
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
+                    <span className="text-3xl blur-sm select-none z-10">
+                      {p.display_name?.charAt(0) ?? "?"}
+                    </span>
+                    <div className="absolute top-3 right-3 bg-background/70 backdrop-blur rounded-full px-2.5 py-0.5 text-xs font-bold border border-border">
+                      ?% Match
+                    </div>
+                  </div>
+                  <div className="p-4 space-y-1">
+                    <p className="font-semibold font-display blur-sm select-none">
+                      {p.display_name ?? "Someone"}
+                    </p>
+                    {p.city && (
+                      <p className="text-xs text-muted-foreground">
+                        {p.city}{p.country ? `, ${p.country}` : ""}
+                      </p>
+                    )}
+                    <p className="text-xs text-muted-foreground italic blur-sm select-none">
+                      Bio and details revealed after matching...
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     );
   }

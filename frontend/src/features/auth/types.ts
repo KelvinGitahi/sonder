@@ -9,6 +9,7 @@ export interface UserInfo {
   is_email_verified: boolean;
   has_completed_assessment: boolean;
   has_paid: boolean;
+  is_admin: boolean;
 }
 
 export interface LoginResponse {

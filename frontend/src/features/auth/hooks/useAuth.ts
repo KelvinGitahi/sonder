@@ -41,6 +41,8 @@ export function useAuth() {
       // Route based on user state
       if (!response.user.is_email_verified) {
         navigate("/verify-email");
+      } else if (response.user.is_admin) {
+        navigate("/admin");
       } else if (!response.user.has_completed_assessment) {
         navigate("/onboarding/block-a");
       } else if (!response.user.has_paid) {

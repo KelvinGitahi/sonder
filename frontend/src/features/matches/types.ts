@@ -29,3 +29,10 @@ export interface RevealResponse {
   remaining_credits: number;
   message: string;
 }
+
+export interface PreviewProfile {
+  id: string;
+  display_name: string | null;
+  city: string | null;
+  country: string | null;
+}
